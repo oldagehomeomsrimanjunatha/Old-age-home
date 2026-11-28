@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Om Sri Manjunatha Old Age Home | Hyderabad | Every Life Deserves Love and Care</title>
+  <meta name="description" content="Om Sri Manjunatha Old Age Home in Pocharam / Korremal, Hyderabad. Offering 24/7 compassionate elderly care, comfortable residential accommodation, nutritious home-cooked meals, and assisted living.">
+  <meta name="keywords" content="Old age home Hyderabad, Om Sri Manjunatha Old Age Home, senior citizen home Pocharam, elderly care Hyderabad, assisted living Jodimetla, retirement home Telangana">
+  
+  <!-- Author, Developer & Copyright Metadata (Invisible in UI) -->
+  <meta name="author" content="Kasireddy Manideep Reddy">
+  <meta name="developer" content="Kasireddy Manideep Reddy">
+  <meta name="copyright" content="Om Sri Manjunatha Old Age Home">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
+
+  <!-- Google Fonts: Inter & Outfit & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandNavy: {
+              DEFAULT: '#0B2545',
+              dark: '#07172C',
+              light: '#133A6B',
+              50: '#F0F5FA'
+            },
+            brandGold: {
+              DEFAULT: '#D99B26',
+              light: '#FEF5E7',
+              bright: '#F3B743',
+              dark: '#BF8314'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Outfit', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+  <!-- MAIN NAVIGATION HEADER -->
+  <header class="main-header sticky top-0 z-50 bg-white border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center py-2.5 min-h-[76px] gap-2">
+        
+        <!-- Brand Logo & Title (Two-Line Balanced Layout) -->
+        <a href="index.html" class="flex items-center gap-2 sm:gap-3.5 shrink-0 group">
+          <img src="assets/images/logo.jpg" alt="Om Sri Manjunatha Old Age Home Logo" class="h-12 sm:h-14 md:h-16 w-auto object-contain rounded shadow-sm border border-slate-100 group-hover:scale-105 transition-transform shrink-0">
+          <div class="flex flex-col justify-center min-w-0">
+            <span class="text-sm sm:text-base md:text-lg lg:text-xl font-heading font-extrabold text-brandNavy tracking-tight leading-tight block whitespace-nowrap">
+              OM SRI MANJUNATHA
+            </span>
+            <span class="text-[11px] sm:text-xs md:text-sm font-heading font-bold text-brandGold uppercase tracking-wider leading-tight block mt-0.5">
+              OLD AGE HOME
+            </span>
+            <span class="text-[10px] sm:text-xs font-serif italic text-slate-400 hidden xl:block leading-none mt-0.5">
+              Every Life Deserves Love and Care
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Menu (nowrap, evenly spaced) -->
+        <nav class="hidden lg:flex items-center gap-2.5 xl:gap-5 shrink-0 text-xs xl:text-sm">
+          <a href="index.html" class="nav-link active">Home</a>
+          <a href="about.html" class="nav-link">About Us</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="#routine" class="nav-link">Daily Routine</a>
+          <a href="gallery.html" class="nav-link">Photo Gallery</a>
+          <a href="admissions.html" class="nav-link">Admissions</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <!-- Right Action Button (Never wraps) -->
+        <div class="hidden sm:flex items-center shrink-0">
+          <button class="open-modal-btn btn-gold text-xs xl:text-sm px-3.5 xl:px-5 py-2 xl:py-2.5 shadow-md whitespace-nowrap">
+            <i class="fa-solid fa-calendar-check mr-1.5"></i>
+            <span>Book a Visit</span>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Hamburger Button -->
+        <div class="flex items-center lg:hidden shrink-0">
+          <button id="mobile-menu-btn" type="button" class="text-brandNavy hover:text-brandGold p-2 rounded-lg focus:outline-none" aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars text-2xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 shadow-2xl animate-fadeIn">
+      <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2 min-w-0">
+          <img src="assets/images/logo.jpg" alt="Logo" class="h-9 w-auto rounded border border-slate-100 shrink-0">
+          <div class="min-w-0">
+            <h4 class="font-heading font-extrabold text-brandNavy text-xs leading-tight truncate">OM SRI MANJUNATHA</h4>
+            <span class="text-[10px] text-brandGold font-bold uppercase tracking-wider block">OLD AGE HOME</span>
+          </div>
+        </div>
+        <button id="mobile-menu-close" class="text-slate-500 hover:text-slate-800 p-1.5 rounded-lg text-lg focus:outline-none shrink-0" aria-label="Close navigation">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="flex flex-col space-y-1 font-medium text-slate-700 text-sm">
+        <a href="index.html" class="py-2.5 px-3 rounded-lg text-brandGold font-bold bg-amber-50/60 flex items-center justify-between border-b border-slate-50">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-house text-brandGold w-4"></i> Home</span>
+          <i class="fa-solid fa-chevron-right text-xs text-brandGold"></i>
+        </a>
+        <a href="about.html" class="py-2.5 px-3 rounded-lg hover:bg-slate-50 flex items-center justify-between border-b border-slate-50">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-heart text-brandGold w-4"></i> About Us</span>
+          <i class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
+        </a>
+        <a href="services.html" class="py-2.5 px-3 rounded-lg hover:bg-slate-50 flex items-center justify-between border-b border-slate-50">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-hand-holding-heart text-brandGold w-4"></i> Care Services & Facilities</span>
+          <i class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
+        </a>
+        <a href="#routine" class="py-2.5 px-3 rounded-lg hover:bg-slate-50 flex items-center justify-between border-b border-slate-50">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-clock text-brandGold w-4"></i> Daily Routine & Food</span>
+          <i class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
+        </a>
+        <a href="gallery.html" class="py-2.5 px-3 rounded-lg hover:bg-slate-50 flex items-center justify-between border-b border-slate-50">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-camera text-brandGold w-4"></i> Real Photo Gallery</span>
+          <i class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
+        </a>
+        <a href="admissions.html" class="py-2.5 px-3 rounded-lg hover:bg-slate-50 flex items-center justify-between border-b border-slate-50">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-id-card text-brandGold w-4"></i> Admissions & Care Tiers</span>
+          <i class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
+        </a>
+        <a href="contact.html" class="py-2.5 px-3 rounded-lg hover:bg-slate-50 flex items-center justify-between">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-location-dot text-brandGold w-4"></i> Contact & Directions</span>
+          <i class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
+        </a>
+        <div class="pt-3 flex flex-col gap-2.5">
+          <button class="open-modal-btn btn-gold w-full text-center py-3 text-sm">
+            <i class="fa-solid fa-calendar-check mr-2"></i> Book an Admission Visit
+          </button>
+          <a href="tel:+919652766803" class="btn-navy w-full text-center py-3 text-sm">
+            <i class="fa-solid fa-phone mr-2"></i> Call: +91 96527 66803
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero-gradient pt-4 pb-12 sm:pt-6 sm:pb-14 lg:pt-6 lg:pb-16 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          
+          <div class="inline-flex items-center gap-2 gold-tag">
+            <i class="fa-solid fa-heart text-brandGold"></i>
+            <span>Every Life Deserves Love and Care</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-heading font-extrabold text-brandNavy tracking-tight leading-tight">
+            A Loving, Dignified & Homely Haven For Your <span class="text-brandGold underline decoration-brandGold/40 underline-offset-8">Cherished Elders</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Welcome to <strong>Om Sri Manjunatha Old Age Home</strong> in Pocharam / Korremal, Hyderabad. We provide 24/7 dedicated personal care, hygienic residential living, wholesome home-cooked vegetarian meals, and unconditional love — treating every resident as our own parent.
+          </p>
+
+          <!-- Highlights Badges -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 pb-2 text-left">
+            <div class="bg-white/80 backdrop-blur-sm p-3 rounded-xl border border-slate-200 shadow-sm flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-lg bg-amber-50 text-brandGold flex items-center justify-center font-bold text-lg">
+                <i class="fa-solid fa-hands-holding-child"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-brandNavy leading-tight">24/7 Caretakers</h4>
+                <p class="text-[11px] text-slate-500">Dedicated assistance</p>
+              </div>
+            </div>
+
+            <div class="bg-white/80 backdrop-blur-sm p-3 rounded-xl border border-slate-200 shadow-sm flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-lg bg-amber-50 text-brandGold flex items-center justify-center font-bold text-lg">
+                <i class="fa-solid fa-utensils"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-brandNavy leading-tight">Homely Nutrition</h4>
+                <p class="text-[11px] text-slate-500">Pure vegetarian meals</p>
+              </div>
+            </div>
+
+            <div class="bg-white/80 backdrop-blur-sm p-3 rounded-xl border border-slate-200 shadow-sm flex items-center gap-2.5 col-span-2 sm:col-span-1">
+              <div class="w-9 h-9 rounded-lg bg-amber-50 text-brandGold flex items-center justify-center font-bold text-lg">
+                <i class="fa-solid fa-shield-heart"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-brandNavy leading-tight">Sanitized Living</h4>
+                <p class="text-[11px] text-slate-500">High hygiene standards</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+            <button class="open-modal-btn btn-gold text-base px-7 py-3.5 shadow-lg">
+              <i class="fa-solid fa-calendar-check"></i>
+              <span>Schedule a Home Visit</span>
+            </button>
+            <a href="https://wa.me/919652766803?text=Hello%2C%20I%20would%20like%20to%20learn%20more%20about%20Om%20Sri%20Manjunatha%20Old%20Age%20Home." target="_blank" class="btn-navy text-base px-6 py-3.5 shadow-lg">
+              <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
+              <span>Chat on WhatsApp</span>
+            </a>
+            <a href="tel:+919652766803" class="btn-outline-gold text-base px-6 py-3.5">
+              <i class="fa-solid fa-phone"></i>
+              <span>Call Us Directly</span>
+            </a>
+          </div>
+
+          <!-- Trust Sub-caption -->
+          <div class="pt-2 flex items-center justify-center lg:justify-start gap-3 text-xs text-slate-500">
+            <span class="flex items-center text-amber-500 gap-1">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </span>
+            <span>Highly rated on Justdial & Google for warm staff & homely atmosphere</span>
+          </div>
+
+        </div>
+
+        <!-- Right Hero Visual Showcase -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="photo-frame relative group">
+            <img src="assets/images/gallery-1.jpg" alt="Loving elderly care at Om Sri Manjunatha Old Age Home" class="w-full h-80 sm:h-96 object-cover rounded-xl">
+            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-brandNavy-dark/95 via-brandNavy/60 to-transparent p-5 text-white">
+              <span class="bg-brandGold text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-1 inline-block">Real Care Moments</span>
+              <h3 class="text-white text-lg font-bold leading-snug">Compassion in Every Touch</h3>
+              <p class="text-xs text-slate-200 mt-1">Our attendants provide warmth, smiles, and emotional security to every resident.</p>
+            </div>
+          </div>
+
+          <!-- Mini Photo Strip -->
+          <div class="grid grid-cols-3 gap-3">
+            <div class="rounded-xl overflow-hidden shadow-sm border border-slate-200 h-24 group relative">
+              <img src="assets/images/gallery-2.jpg" alt="Assisted feeding for senior citizen" class="w-full h-full object-cover group-hover:scale-110 transition duration-300">
+              <div class="absolute inset-0 bg-brandNavy/20 group-hover:bg-transparent transition"></div>
+            </div>
+            <div class="rounded-xl overflow-hidden shadow-sm border border-slate-200 h-24 group relative">
+              <img src="assets/images/gallery-3.jpg" alt="Nutritious meals served with respect" class="w-full h-full object-cover group-hover:scale-110 transition duration-300">
+              <div class="absolute inset-0 bg-brandNavy/20 group-hover:bg-transparent transition"></div>
+            </div>
+            <div class="rounded-xl overflow-hidden shadow-sm border border-slate-200 h-24 group relative">
+              <img src="assets/images/gallery-6.jpg" alt="Care packages and essentials distributed" class="w-full h-full object-cover group-hover:scale-110 transition duration-300">
+              <div class="absolute inset-0 bg-brandNavy/20 group-hover:bg-transparent transition"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK INFO STRIP -->
+  <section class="bg-brandNavy text-white py-6 border-b-2 border-brandGold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-center md:text-left">
+        
+        <div class="flex items-center justify-center md:justify-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-brandGold/20 border border-brandGold flex items-center justify-center text-brandGold-bright text-xl">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+          <div>
+            <h4 class="text-brandGold-bright font-bold text-sm uppercase tracking-wide">Daily Timings</h4>
+            <p class="text-slate-200 text-sm font-semibold">6:00 AM – 10:00 PM</p>
+            <p class="text-[11px] text-slate-400">Open 365 Days a Year</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center md:justify-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-brandGold/20 border border-brandGold flex items-center justify-center text-brandGold-bright text-xl">
+            <i class="fa-solid fa-phone-volume"></i>
+          </div>
+          <div>
+            <h4 class="text-brandGold-bright font-bold text-sm uppercase tracking-wide">Helpline Numbers</h4>
+            <p class="text-slate-200 text-sm font-semibold">+91 96527 66803</p>
+            <p class="text-[11px] text-slate-400">Alt: 7405708387 / 7032366803</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center md:justify-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-brandGold/20 border border-brandGold flex items-center justify-center text-brandGold-bright text-xl">
+            <i class="fa-solid fa-map-location-dot"></i>
+          </div>
+          <div>
+            <h4 class="text-brandGold-bright font-bold text-sm uppercase tracking-wide">Prime Location</h4>
+            <p class="text-slate-200 text-sm font-semibold">Near Jodimetla X Road</p>
+            <p class="text-[11px] text-slate-400">Pocharam / Korremal, Hyd</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center md:justify-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-brandGold/20 border border-brandGold flex items-center justify-center text-brandGold-bright text-xl">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <div>
+            <h4 class="text-brandGold-bright font-bold text-sm uppercase tracking-wide">Senior Support</h4>
+            <p class="text-slate-200 text-sm font-semibold">Both Men & Women</p>
+            <p class="text-[11px] text-slate-400">Independent & Bedridden Care</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US OVERVIEW -->
+  <section id="about" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- About Left Images (Clean, Elegant, No Face-Covering Badge) -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="relative rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-slate-100 group">
+            <img src="assets/images/gallery-4.jpg" alt="Staff spending mealtime with elderly grandmother" class="w-full h-80 sm:h-96 object-cover group-hover:scale-102 transition duration-500">
+            
+            <!-- Divine Care Badge positioned cleanly at top-left (leaves faces completely clear) -->
+            <div class="absolute top-4 left-4 bg-brandNavy/95 backdrop-blur-md text-white py-2 px-3.5 rounded-xl border border-brandGold/50 shadow-lg flex items-center gap-2.5 z-10">
+              <div class="w-7 h-7 rounded-lg bg-amber-500/20 text-brandGold-bright flex items-center justify-center font-bold text-base">
+                <i class="fa-solid fa-om"></i>
+              </div>
+              <div class="text-left">
+                <span class="text-[10px] font-bold uppercase tracking-wider block text-brandGold-bright leading-none">Divine Care</span>
+                <span class="text-[11px] text-slate-200 font-medium">Lord Manjunatha's Blessings</span>
+              </div>
+            </div>
+
+            <!-- Bottom Gradient Caption -->
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brandNavy-dark/95 via-brandNavy/60 to-transparent p-4 text-white">
+              <span class="text-[11px] font-semibold text-brandGold-bright flex items-center gap-1.5 mb-0.5">
+                <i class="fa-solid fa-heart text-brandGold"></i> Homely Dining & Companionship
+              </span>
+              <p class="text-xs text-slate-200">Our attendants ensure every senior is fed with love and never eats alone.</p>
+            </div>
+          </div>
+
+          <!-- Micro Metric Highlights Below Main Image (Clean and Balanced) -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-amber-50/80 border border-brandGold/30 rounded-xl p-3 flex items-center gap-3 shadow-sm">
+              <div class="w-9 h-9 rounded-lg bg-brandGold text-white flex items-center justify-center text-sm font-bold shrink-0">
+                <i class="fa-solid fa-clock"></i>
+              </div>
+              <div class="text-left">
+                <span class="text-xs font-bold text-brandNavy block leading-tight">6:00 AM – 10:00 PM</span>
+                <span class="text-[11px] text-slate-500 leading-tight">Daily Open Visiting</span>
+              </div>
+            </div>
+
+            <div class="bg-blue-50/80 border border-brandNavy/15 rounded-xl p-3 flex items-center gap-3 shadow-sm">
+              <div class="w-9 h-9 rounded-lg bg-brandNavy text-brandGold-bright flex items-center justify-center text-sm font-bold shrink-0">
+                <i class="fa-solid fa-user-nurse"></i>
+              </div>
+              <div class="text-left">
+                <span class="text-xs font-bold text-brandNavy block leading-tight">24/7 Caretakers</span>
+                <span class="text-[11px] text-slate-500 leading-tight">Assisted Living & Feeding</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- About Right Text -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 gold-tag">
+            <i class="fa-solid fa-shield-heart text-brandGold"></i>
+            <span>Our Sacred Commitment</span>
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-brandNavy leading-tight">
+            More Than An Old Age Home — <br>
+            <span class="text-brandGold">A Peaceful Second Family</span>
+          </h2>
+
+          <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+            At <strong>Om Sri Manjunatha Old Age Home</strong>, we believe every elder has contributed immensely to society and deserves to live their golden years surrounded by affection, dignity, peace, and round-the-clock comfort.
+          </p>
+
+          <p class="text-slate-600 leading-relaxed text-xs sm:text-sm">
+            Located in the calm, unpolluted surroundings of Pocharam / Korremal near Jodimetla X Road (Hyderabad), our home offers an escape from the city’s chaos into a sanctuary of warmth. Whether your elderly parent requires independent living with social companionship or intensive hands-on assistance for feeding, bathing, and mobility, our trained and empathetic caregivers are present 24/7.
+          </p>
+
+          <!-- Core Pillars (Clean, Aligned Grid) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+            <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-brandGold/40 transition">
+              <div class="w-7 h-7 rounded-full bg-amber-100 text-brandGold flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-brandNavy text-xs sm:text-sm">Gentle Assisted Feeding</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Caregivers patiently spoon-feed elders who cannot eat on their own with utmost love.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-brandGold/40 transition">
+              <div class="w-7 h-7 rounded-full bg-amber-100 text-brandGold flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-brandNavy text-xs sm:text-sm">Strict Hygiene & Sanitation</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Daily room sanitization, fresh clean bedsheets, clean bathrooms, and laundry.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-brandGold/40 transition">
+              <div class="w-7 h-7 rounded-full bg-amber-100 text-brandGold flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-brandNavy text-xs sm:text-sm">Doctor on Call & Medicines</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Timely administration of morning/night medicines and routine health checkups.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-brandGold/40 transition">
+              <div class="w-7 h-7 rounded-full bg-amber-100 text-brandGold flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-brandNavy text-xs sm:text-sm">Spiritual & Homely Atmosphere</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Daily devotional prayers, bhajans, festivals celebrated together & companionship.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 flex flex-wrap items-center gap-3.5">
+            <a href="about.html" class="btn-navy text-xs sm:text-sm whitespace-nowrap">
+              <span>Read Our Full Story & Philosophy</span>
+              <i class="fa-solid fa-arrow-right ml-1"></i>
+            </a>
+            <button class="open-modal-btn btn-outline-gold text-xs sm:text-sm whitespace-nowrap">
+              <i class="fa-solid fa-user-plus mr-1"></i>
+              <span>Inquire for Admission</span>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION (MIRRORING PRASHANTHI OLD AGE HOMES) -->
+  <section id="services" class="py-16 sm:py-20 bg-slate-100 border-t border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <div class="inline-flex items-center gap-2 gold-tag mb-3">
+          <i class="fa-solid fa-hand-holding-heart text-brandGold"></i>
+          <span>Comprehensive Senior Care</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-brandNavy">
+          Our Facilities & Dedicated Care Services
+        </h2>
+        <div class="gold-divider">
+          <i class="fa-solid fa-heart text-brandGold"></i>
+        </div>
+        <p class="text-slate-600 text-base">
+          Tailored elder care solutions designed to address physical health, nutritional wellbeing, personal hygiene, and emotional happiness for senior men and women.
+        </p>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Service 1: Residential Accommodation -->
+        <div class="service-card">
+          <div class="service-icon-box">
+            <i class="fa-solid fa-bed"></i>
+          </div>
+          <h3 class="text-xl font-bold text-brandNavy mb-2">Residential Accommodation</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-grow">
+            Comfortable, airy, and well-ventilated living rooms designed specifically for senior citizens. Equipped with clean cots, orthopedic mattresses, individual storage, clean blankets, and non-slip elder-friendly flooring.
+          </p>
+          <ul class="text-xs text-slate-500 space-y-1.5 pt-3 border-t border-slate-100">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brandGold"></i> Clean & sanitized living spaces</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brandGold"></i> Comfortable bedding & regular laundry</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brandGold"></i> Separate arrangements for men & women</li>
+          </ul>
+        </div>
+
+        <!-- Service 2: Assisted Living & 24/7 Caretakers -->
+        <div class="service-card">
+          <div class="service-icon-box">
+            <i class="fa-solid fa-person-cane"></i>
+          </div>
+          <h3 class="text-xl font-bold text-brandNavy mb-2">24/7 Caretakers & Assisted Living</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-grow">
+            Dedicated male and female caregivers assisting residents round the clock with daily living activities like bathing, grooming, dressing, diaper changing, and mobility assistance with gentle patience and respect.
+          </p>
+          <ul class="text-xs text-slate-500 space-y-1.5 pt-3 border-t border-slate-100">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brandGold"></i> Round-the-clock attendant supervision</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brandGold"></i> Assistance with walking & wheelchair mobility</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brandGold"></i> Respectful personal hygiene support</li>
+          </ul>
+        </div>
+
+        <!-- Service 3: Assisted Feeding & Nutritious Meals -->
+        <div class="service-card">
+          <div class="service-icon-box">
+            <i class="fa-solid fa-bowl-rice"></i>
+          </div>
+          <h3 class="text-xl font-bold text-brandNavy mb-2">Assisted Feeding & Wholesome Meals</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-grow">
+            Freshly prepared, pure vegetarian, balanced diet cooked in a clean kitchen. For fragile or bedridden elders who cannot feed themselves, our caring staff spoon-feeds each meal with patience and warmth.
+          </p>
+          <ul class="text-xs text-slate-500 space-y-1.5 pt-3 border-t border-slate-100">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brandGold"></i> 3 Fresh hot meals + morning & evening tea</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brandGold"></i> Spoon-feeding assistance for weak seniors</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brandGold"></i> Diabetic & low-salt diet customization</li>
+          </ul>
+        </div>
+
+        <!-- Service 4: Sanitation & Daily Hygiene -->
+        <div class="service-card">
+          <div class="service-icon-box">
+            <i class="fa-solid fa-pump-soap"></i>
+          </div>
+          <h3 class="text-xl font-bold text-brandNavy mb-2">Sanitation & Impeccable Hygiene</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-grow">
+            We maintain the highest sanitation protocols. Daily floor scrubbing, disinfectants, sparkling clean bathrooms, pest control, daily laundry of resident clothes, and timely diaper disposal ensure an odor-free, healthy environment.
+          </p>
+          <ul class="text-xs text-slate-500 space-y-1.5 pt-3 border-t border-slate-100">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brandGold"></i> Spotless, sanitized bathrooms with hot water</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brandGold"></i> Regular disinfection & fresh linen change</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brandGold"></i> Clean, hygienic clothes washed daily</li>
+          </ul>
+        </div>
+
+        <!-- Service 5: Medical Care & Doctor on Call -->
+        <div class="service-card">
+          <div class="service-icon-box">
+            <i class="fa-solid fa-stethoscope"></i>
+          </div>
+          <h3 class="text-xl font-bold text-brandNavy mb-2">Medical Support & Timely Medicines</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-grow">
+            Regular monitoring of blood pressure, blood glucose, oxygen saturation, and pulse. Trained caregivers ensure prescribed medicines are administered strictly on time. Doctor visits and quick emergency tie-ups with nearby hospitals.
+          </p>
+          <ul class="text-xs text-slate-500 space-y-1.5 pt-3 border-t border-slate-100">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brandGold"></i> Strict medicine management schedule</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brandGold"></i> Periodic doctor check-ups & health reviews</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brandGold"></i> 24/7 emergency vehicle / hospital coordination</li>
+          </ul>
+        </div>
+
+        <!-- Service 6: Emotional, Spiritual & Palliative Care -->
+        <div class="service-card">
+          <div class="service-icon-box">
+            <i class="fa-solid fa-hands-praying"></i>
+          </div>
+          <h3 class="text-xl font-bold text-brandNavy mb-2">Bedridden & Palliative Care</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-grow">
+            Specialized compassionate care for post-operative recovery, stroke survivors, dementia, and bedridden seniors. Includes bed turning to avoid bedsores, sponge baths, back massage, and profound emotional empathy.
+          </p>
+          <ul class="text-xs text-slate-500 space-y-1.5 pt-3 border-t border-slate-100">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brandGold"></i> Bedsore prevention & regular turning</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brandGold"></i> Sponge baths & dignity maintenance</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brandGold"></i> Spiritual chanting, bhajans & companionship</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Action Banner under Services -->
+      <div class="mt-12 bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <h3 class="text-xl font-bold text-brandNavy">Need a Custom Elderly Care Plan?</h3>
+          <p class="text-slate-600 text-sm mt-1">Talk to our care coordinators to discuss your parent's medical background and care requirements.</p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="tel:+919652766803" class="btn-navy text-sm">
+            <i class="fa-solid fa-phone"></i>
+            <span>+91 96527 66803</span>
+          </a>
+          <button class="open-modal-btn btn-gold text-sm">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span>Consult Now</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- REAL PHOTO GALLERY (FEATURING USER'S 6 REAL IMAGES) -->
+  <section id="gallery" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 gold-tag mb-3">
+          <i class="fa-solid fa-camera text-brandGold"></i>
+          <span>Life At Om Sri Manjunatha</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-brandNavy">
+          Moments of Care, Smiles & Dignity
+        </h2>
+        <div class="gold-divider">
+          <i class="fa-solid fa-heart text-brandGold"></i>
+        </div>
+        <p class="text-slate-600 text-base">
+          No stock photos — these are authentic glimpses of our caregivers lovingly tending to our residents, sharing meals, and creating a joyful family atmosphere.
+        </p>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Image 1 -->
+        <div class="gallery-card group" data-category="care">
+          <img src="assets/images/gallery-1.jpg" alt="Warm companion care for elderly mother">
+          <div class="gallery-overlay">
+            <span class="text-[11px] font-bold text-brandGold-bright uppercase tracking-wider">Compassionate Care</span>
+            <h4 class="text-base font-bold text-white leading-snug">Loving Family Connection</h4>
+            <p class="text-xs text-slate-300">Our caregiver sharing bright smiles and genuine warmth with our dear resident grandmother.</p>
+          </div>
+        </div>
+
+        <!-- Image 2 -->
+        <div class="gallery-card group" data-category="feeding">
+          <img src="assets/images/gallery-2.jpg" alt="Assisted spoon feeding with respect and patience">
+          <div class="gallery-overlay">
+            <span class="text-[11px] font-bold text-brandGold-bright uppercase tracking-wider">Assisted Feeding</span>
+            <h4 class="text-base font-bold text-white leading-snug">Fed with Utmost Devotion</h4>
+            <p class="text-xs text-slate-300">Staff attendant gently spoon-feeding lunch to an elderly father with patient care.</p>
+          </div>
+        </div>
+
+        <!-- Image 3 -->
+        <div class="gallery-card group" data-category="meals">
+          <img src="assets/images/gallery-3.jpg" alt="Nutritious tiffin and hot snacks served">
+          <div class="gallery-overlay">
+            <span class="text-[11px] font-bold text-brandGold-bright uppercase tracking-wider">Wholesome Nutrition</span>
+            <h4 class="text-base font-bold text-white leading-snug">Fresh Healthy Meals</h4>
+            <p class="text-xs text-slate-300">Serving fresh breakfast and snacks with respectful attention to dietary needs.</p>
+          </div>
+        </div>
+
+        <!-- Image 4 -->
+        <div class="gallery-card group" data-category="meals">
+          <img src="assets/images/gallery-4.jpg" alt="Caregivers and volunteers spending quality time with grandmother">
+          <div class="gallery-overlay">
+            <span class="text-[11px] font-bold text-brandGold-bright uppercase tracking-wider">Homely Dining</span>
+            <h4 class="text-base font-bold text-white leading-snug">Joyful Mealtime Together</h4>
+            <p class="text-xs text-slate-300">Our young dedicated attendants spending quality time with our beloved grandmother during her lunch.</p>
+          </div>
+        </div>
+
+        <!-- Image 5 -->
+        <div class="gallery-card group" data-category="bond">
+          <img src="assets/images/gallery-5.jpg" alt="Resident father affectionately feeding the caretaker">
+          <div class="gallery-overlay">
+            <span class="text-[11px] font-bold text-brandGold-bright uppercase tracking-wider">Heartfelt Bond</span>
+            <h4 class="text-base font-bold text-white leading-snug">A Bond Like Father & Son</h4>
+            <p class="text-xs text-slate-300">A touching moment as an elderly resident affectionately offers food to our caregiver like his own son.</p>
+          </div>
+        </div>
+
+        <!-- Image 6 -->
+        <div class="gallery-card group" data-category="care">
+          <img src="assets/images/gallery-6.jpg" alt="Distributing clothes and care essentials to senior resident">
+          <div class="gallery-overlay">
+            <span class="text-[11px] font-bold text-brandGold-bright uppercase tracking-wider">Dignity & Support</span>
+            <h4 class="text-base font-bold text-white leading-snug">Care Essentials & Clothing</h4>
+            <p class="text-xs text-slate-300">Presenting fresh clean clothing and care packages to keep our seniors comfortable and dignified.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="gallery.html" class="btn-navy text-sm">
+          <i class="fa-solid fa-images"></i>
+          <span>View Detailed Photo Gallery & Stories</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DAILY ROUTINE & FOOD SCHEDULE -->
+  <section id="routine" class="py-16 sm:py-20 bg-slate-50 border-t border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left: Why Structure Matters & Highlights -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="inline-flex items-center gap-2 gold-tag">
+            <i class="fa-solid fa-calendar-day text-brandGold"></i>
+            <span>Predictable & Caring Rhythm</span>
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-brandNavy">
+            Daily Routine & Balanced Nutrition
+          </h2>
+
+          <p class="text-slate-600 text-base leading-relaxed">
+            Seniors thrive when they have a calm, consistent daily timetable. From early morning devotional prayers and herbal tea to timely medication, wholesome lunch, peaceful afternoon rest, and evening conversations, every moment is structured for comfort and peace.
+          </p>
+
+          <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm space-y-3">
+            <h4 class="font-bold text-brandNavy text-base flex items-center gap-2">
+              <i class="fa-solid fa-leaf text-emerald-600"></i>
+              <span>Pure & Hygienic Vegetarian Kitchen</span>
+            </h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              We prepare home-style South Indian & North Indian vegetarian dishes with low oil, mild spices, fresh seasonal vegetables, pulses, and digestive curds. Special low-sugar diets for diabetics and soft foods for seniors with dental issues are prepared daily.
+            </p>
+          </div>
+
+          <div class="pt-2">
+            <button class="open-modal-btn btn-gold text-sm">
+              <i class="fa-solid fa-phone"></i>
+              <span>Discuss Dietary Needs with Caretaker</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Daily Timeline -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-md">
+          <h3 class="text-xl font-bold text-brandNavy mb-6 pb-3 border-b border-slate-100 flex items-center justify-between">
+            <span>A Day in the Life of Our Residents</span>
+            <span class="text-xs bg-amber-50 text-brandGold-dark font-bold px-3 py-1 rounded-full border border-amber-200">6:00 AM – 10:00 PM</span>
+          </h3>
+
+          <div class="space-y-1">
+            
+            <div class="routine-item">
+              <div class="routine-badge"><i class="fa-solid fa-mug-hot text-xs"></i></div>
+              <div class="flex justify-between items-baseline mb-1">
+                <h4 class="font-bold text-brandNavy text-sm">Morning Prayers & Warm Herbal Tea</h4>
+                <span class="text-xs font-semibold text-brandGold">06:00 AM</span>
+              </div>
+              <p class="text-xs text-slate-500">Suprabhatam chanting, Om meditation, warm herbal tea / ginger tea, and personal freshening up.</p>
+            </div>
+
+            <div class="routine-item">
+              <div class="routine-badge"><i class="fa-solid fa-walking text-xs"></i></div>
+              <div class="flex justify-between items-baseline mb-1">
+                <h4 class="font-bold text-brandNavy text-sm">Gentle Morning Walk & Personal Grooming</h4>
+                <span class="text-xs font-semibold text-brandGold">07:00 AM</span>
+              </div>
+              <p class="text-xs text-slate-500">Fresh air in the courtyard, caretaker assisted bathing, warm water sponge bath for bedridden seniors, clean clothes.</p>
+            </div>
+
+            <div class="routine-item">
+              <div class="routine-badge"><i class="fa-solid fa-utensils text-xs"></i></div>
+              <div class="flex justify-between items-baseline mb-1">
+                <h4 class="font-bold text-brandNavy text-sm">Nutritious Hot Breakfast</h4>
+                <span class="text-xs font-semibold text-brandGold">08:30 AM</span>
+              </div>
+              <p class="text-xs text-slate-500">Steamed idlis, hot upma, poha, dosas with fresh coconut chutney & mild sambar, followed by warm milk.</p>
+            </div>
+
+            <div class="routine-item">
+              <div class="routine-badge"><i class="fa-solid fa-pills text-xs"></i></div>
+              <div class="flex justify-between items-baseline mb-1">
+                <h4 class="font-bold text-brandNavy text-sm">Morning Medications & Health Monitoring</h4>
+                <span class="text-xs font-semibold text-brandGold">10:00 AM</span>
+              </div>
+              <p class="text-xs text-slate-500">Prescribed morning medicines administered by caretakers, BP & pulse checks, followed by seasonal fresh fruits / buttermilk.</p>
+            </div>
+
+            <div class="routine-item">
+              <div class="routine-badge"><i class="fa-solid fa-bowl-rice text-xs"></i></div>
+              <div class="flex justify-between items-baseline mb-1">
+                <h4 class="font-bold text-brandNavy text-sm">Wholesome Lunch & Assisted Feeding</h4>
+                <span class="text-xs font-semibold text-brandGold">01:00 PM</span>
+              </div>
+              <p class="text-xs text-slate-500">Steamed rice, soft chapatis, dal/sambar, seasonal vegetable curry, fresh curd, and papad. Attendants assist spoon-feeding.</p>
+            </div>
+
+            <div class="routine-item">
+              <div class="routine-badge"><i class="fa-solid fa-bed text-xs"></i></div>
+              <div class="flex justify-between items-baseline mb-1">
+                <h4 class="font-bold text-brandNavy text-sm">Afternoon Rest & Peaceful Siesta</h4>
+                <span class="text-xs font-semibold text-brandGold">02:00 PM</span>
+              </div>
+              <p class="text-xs text-slate-500">Quiet resting time in comfortable airy rooms with bed turning and diaper monitoring for bedridden residents.</p>
+            </div>
+
+            <div class="routine-item">
+              <div class="routine-badge"><i class="fa-solid fa-tv text-xs"></i></div>
+              <div class="flex justify-between items-baseline mb-1">
+                <h4 class="font-bold text-brandNavy text-sm">Evening Tea, Snacks & Social Recreation</h4>
+                <span class="text-xs font-semibold text-brandGold">04:30 PM</span>
+              </div>
+              <p class="text-xs text-slate-500">Hot tea, biscuits/sundal, watching devotional serials, listening to music, casual chats, and courtyard stroll.</p>
+            </div>
+
+            <div class="routine-item">
+              <div class="routine-badge"><i class="fa-solid fa-moon text-xs"></i></div>
+              <div class="flex justify-between items-baseline mb-1">
+                <h4 class="font-bold text-brandNavy text-sm">Dinner, Night Milk & Bedtime Care</h4>
+                <span class="text-xs font-semibold text-brandGold">08:00 PM</span>
+              </div>
+              <p class="text-xs text-slate-500">Light dinner (soft khichdi/chapati/rice & rasam), bedtime medications, warm turmeric milk, and comfortable sleep under 24/7 vigil.</p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE OM SRI MANJUNATHA OLD AGE HOME -->
+  <section class="py-16 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <div class="inline-flex items-center gap-2 gold-tag mb-3">
+          <i class="fa-solid fa-award text-brandGold"></i>
+          <span>Trust & Transparency</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-brandNavy">
+          Why Families Trust Om Sri Manjunatha
+        </h2>
+        <div class="gold-divider">
+          <i class="fa-solid fa-heart text-brandGold"></i>
+        </div>
+        <p class="text-slate-600 text-base">
+          Choosing a home for your elderly loved ones is an emotional decision. Here is why families across Hyderabad and Rangareddy rely on our service.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 text-center hover:shadow-lg transition">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-100 text-brandGold flex items-center justify-center text-2xl mb-4">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+          <h3 class="font-bold text-brandNavy text-lg mb-2">Homely Empathy</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Our staff does not treat this as a commercial business. We care with the warmth, patience, and affection that parents deserve.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 text-center hover:shadow-lg transition">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-100 text-brandNavy flex items-center justify-center text-2xl mb-4">
+            <i class="fa-solid fa-door-open"></i>
+          </div>
+          <h3 class="font-bold text-brandNavy text-lg mb-2">Extended Visiting Hours</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Open daily from 6:00 AM to 10:00 PM. Family members and children are always welcome to visit and spend memorable time together.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 text-center hover:shadow-lg transition">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mb-4">
+            <i class="fa-solid fa-hand-holding-hand"></i>
+          </div>
+          <h3 class="font-bold text-brandNavy text-lg mb-2">Dignified Feeding & Hygiene</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Every senior is spoon-fed if weak, bathed cleanly, provided fresh clothes, and given respectful diaper changing assistance with zero neglect.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 text-center hover:shadow-lg transition">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-2xl mb-4">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+          </div>
+          <h3 class="font-bold text-brandNavy text-lg mb-2">Family WhatsApp Updates</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            We share regular photos, video calls, and health updates with sons and daughters residing elsewhere or abroad to ensure complete peace of mind.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS & REVIEWS SECTION -->
+  <section class="py-16 sm:py-20 bg-slate-100 border-t border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <div class="inline-flex items-center gap-2 gold-tag mb-3">
+          <i class="fa-solid fa-comments text-brandGold"></i>
+          <span>What Families Say</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-brandNavy">
+          Real Words of Gratitude & Trust
+        </h2>
+        <div class="gold-divider">
+          <i class="fa-solid fa-heart text-brandGold"></i>
+        </div>
+        <p class="text-slate-600 text-base">
+          Read verified feedback from sons, daughters, and guardians who entrusted their beloved elders into our care.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Review 1 -->
+        <div class="review-card">
+          <div class="flex items-center gap-1 text-amber-500 text-sm mb-3">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-slate-600 text-sm leading-relaxed mb-6 italic">
+            "My mother was bedridden after a hip surgery and needed constant assistance. The staff at Om Sri Manjunatha Old Age Home took care of her like their own mother. They patiently fed her, helped with bathing and physiotherapy. Today she is cheerful and smiling again. Truly grateful to the entire team."
+          </p>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+            <div class="w-10 h-10 rounded-full bg-brandNavy text-brandGold font-bold flex items-center justify-center text-sm">
+              RK
+            </div>
+            <div>
+              <h4 class="font-bold text-brandNavy text-sm">Ravi Kumar M.</h4>
+              <p class="text-[11px] text-slate-500">Pocharam, Hyderabad (Google Review)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="review-card">
+          <div class="flex items-center gap-1 text-amber-500 text-sm mb-3">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-slate-600 text-sm leading-relaxed mb-6 italic">
+            "The best thing about this home is the cleanliness and homely food. The caretakers are very polite and affectionate. We visited many old age homes around Ghatkesar and Uppal, but the peaceful environment and devotion at Om Sri Manjunatha won our hearts. Highly recommended!"
+          </p>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+            <div class="w-10 h-10 rounded-full bg-brandGold text-white font-bold flex items-center justify-center text-sm">
+              SL
+            </div>
+            <div>
+              <h4 class="font-bold text-brandNavy text-sm">Sujatha Lakshmi G.</h4>
+              <p class="text-[11px] text-slate-500">Secunderabad (Justdial Verified)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="review-card">
+          <div class="flex items-center gap-1 text-amber-500 text-sm mb-3">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-slate-600 text-sm leading-relaxed mb-6 italic">
+            "We were worried about placing my elderly father because of his dementia and tendency to forget things. But the staff monitors him day and night with immense patience. Visiting hours till 10 PM make it easy for us to visit even after office hours. God bless the caretakers."
+          </p>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+            <div class="w-10 h-10 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-sm">
+              VN
+            </div>
+            <div>
+              <h4 class="font-bold text-brandNavy text-sm">Venkatesh N.</h4>
+              <p class="text-[11px] text-slate-500">Boduppal / Hyderabad</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ADMISSIONS & JOINING PROCESS -->
+  <section id="admissions" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <div class="inline-flex items-center gap-2 gold-tag mb-3">
+          <i class="fa-solid fa-id-card text-brandGold"></i>
+          <span>Simple & Transparent</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-brandNavy">
+          Admission Process in 3 Easy Steps
+        </h2>
+        <div class="gold-divider">
+          <i class="fa-solid fa-heart text-brandGold"></i>
+        </div>
+        <p class="text-slate-600 text-base">
+          We keep our admission procedure respectful, supportive, and hassle-free for families.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200 text-center relative">
+          <div class="w-12 h-12 rounded-full bg-brandGold text-white font-extrabold text-xl flex items-center justify-center mx-auto mb-4 shadow-md">
+            1
+          </div>
+          <h3 class="font-bold text-brandNavy text-lg mb-2">Initial Call & Consultation</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Reach out via phone (+91 96527 66803) or WhatsApp to discuss your elder's age, medical conditions, and specific care requirements.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200 text-center relative">
+          <div class="w-12 h-12 rounded-full bg-brandNavy text-brandGold font-extrabold text-xl flex items-center justify-center mx-auto mb-4 shadow-md">
+            2
+          </div>
+          <h3 class="font-bold text-brandNavy text-lg mb-2">Visit Our Home Facility</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Visit our home near Jodimetla X Road, Pocharam. Inspect our clean rooms, meet our staff, taste our food, and experience the homely atmosphere firsthand.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200 text-center relative">
+          <div class="w-12 h-12 rounded-full bg-emerald-600 text-white font-extrabold text-xl flex items-center justify-center mx-auto mb-4 shadow-md">
+            3
+          </div>
+          <h3 class="font-bold text-brandNavy text-lg mb-2">Smooth Move-in & Welcome</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Complete simple documentation with ID proofs and medical prescriptions. We welcome your elder with love and warm personalized care.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="mt-12 text-center">
+        <a href="admissions.html" class="btn-gold text-sm px-8 py-3.5">
+          <i class="fa-solid fa-file-invoice"></i>
+          <span>View Detailed Admissions Guide & Checklist</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FREQUENTLY ASKED QUESTIONS (FAQ ACCORDION) -->
+  <section class="py-16 sm:py-20 bg-slate-50 border-t border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center mb-12">
+        <div class="inline-flex items-center gap-2 gold-tag mb-3">
+          <i class="fa-solid fa-circle-question text-brandGold"></i>
+          <span>Got Questions?</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-brandNavy">
+          Frequently Asked Questions
+        </h2>
+        <div class="gold-divider">
+          <i class="fa-solid fa-heart text-brandGold"></i>
+        </div>
+        <p class="text-slate-600 text-sm">
+          Everything you need to know about our old age home, facilities, and care procedures.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        
+        <div class="faq-item open">
+          <div class="faq-header">
+            <span>What are the visiting hours for families and children?</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-content">
+            Our home is open for visitors daily between <strong>6:00 AM and 10:00 PM</strong>. Family members, sons, daughters, and grandchildren are warmly welcomed to visit and spend quality time with their elders.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span>Do you admit bedridden, paralyzed, or dementia seniors?</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-content">
+            Yes, absolutely. We specialize in assisted living and bedridden care. Our caretakers provide sponge bathing, diaper changing, bed turning to prevent bedsores, and patient spoon-feeding with utmost dignity.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span>What kind of food is served? Can dietary preferences be accommodated?</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-content">
+            We serve 100% pure vegetarian, freshly cooked home-style food (breakfast, wholesome lunch, evening snacks/tea, and dinner). We gladly cater to diabetic diets (low sugar), low-salt diets, and soft foods for residents who have difficulty chewing.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span>How are medical emergencies handled?</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-content">
+            We have a doctor-on-call for routine health reviews and tie-ups with multi-specialty hospitals located nearby around the Pocharam, Ghatkesar, and Uppal corridors. In case of any medical need, the family is instantly notified and our vehicle assists emergency hospital transport.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span>What items should be brought at the time of admission?</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-content">
+            Personal clothing (4-6 pairs of comfortable nightwear/traditional clothes), Aadhaar card copies of the resident and guardian, recent doctor prescriptions, and current medicines. We provide the cot, mattress, pillows, bedsheets, blankets, and storage.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span>Are both male and female seniors admitted?</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-content">
+            Yes, we provide comfortable, safe, and respectful accommodation for both senior men and senior women, with dedicated male and female attendants.
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT & LOCATION SECTION WITH GOOGLE MAP -->
+  <section id="contact" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- Contact Info & Address -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="inline-flex items-center gap-2 gold-tag">
+            <i class="fa-solid fa-location-dot text-brandGold"></i>
+            <span>Visit Us In Hyderabad</span>
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-brandNavy">
+            Get In Touch & Visit Our Home
+          </h2>
+
+          <p class="text-slate-600 text-sm leading-relaxed">
+            We welcome you to visit our facility at your convenience. Meet our smiling elders, talk to our caring staff, and feel the peaceful homely environment for yourself.
+          </p>
+
+          <!-- Address Card -->
+          <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-4">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-brandGold flex items-center justify-center shrink-0 mt-1">
+                <i class="fa-solid fa-map-pin text-lg"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-brandNavy text-sm">Full Address</h4>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                  <strong>Om Sri Manjunatha Old Age Home</strong><br>
+                  126, Main Road, Near Jodimetla X Road,<br>
+                  Pocharam / Korremal, Hyderabad / Rangareddy,<br>
+                  Telangana – 500088, India.
+                </p>
+                <p class="text-[11px] text-brandGold-dark font-semibold mt-1">Landmarks: Near Jodimetla X Road, close to Singapore Township & Raheja Mindspace Pocharam.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 pt-3 border-t border-slate-200">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-brandGold flex items-center justify-center shrink-0 mt-1">
+                <i class="fa-solid fa-clock text-lg"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-brandNavy text-sm">Visiting & Operating Hours</h4>
+                <p class="text-xs text-slate-600 mt-1">
+                  <strong>Open Daily:</strong> 6:00 AM – 10:00 PM (Monday to Sunday)
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 pt-3 border-t border-slate-200">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-brandGold flex items-center justify-center shrink-0 mt-1">
+                <i class="fa-solid fa-phone text-lg"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-brandNavy text-sm">Direct Phone & WhatsApp</h4>
+                <p class="text-xs text-slate-700 mt-1 font-semibold space-y-1">
+                  <a href="tel:+919652766803" class="hover:text-brandGold block">+91 96527 66803 (Primary & WhatsApp)</a>
+                  <a href="tel:7405708387" class="hover:text-brandGold block">74057 08387</a>
+                  <a href="tel:+917032366803" class="hover:text-brandGold block">+91 70323 66803</a>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick WhatsApp CTA button -->
+          <a href="https://wa.me/919652766803?text=Namaste!%20I%20am%20interested%20in%20visiting%20Om%20Sri%20Manjunatha%20Old%20Age%20Home." target="_blank" class="w-full btn-gold py-3.5 text-center flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            <span>Direct WhatsApp Inquiry: +91 96527 66803</span>
+          </a>
+
+        </div>
+
+        <!-- Right: Inquiry Form + Google Map -->
+        <div class="lg:col-span-7 space-y-6">
+          
+          <!-- Contact Form Box -->
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-lg">
+            <h3 class="text-xl font-bold text-brandNavy mb-1">Send Admission & Visit Inquiry</h3>
+            <p class="text-xs text-slate-500 mb-6">Fill in the details below. Our care director will call you back within 30 minutes.</p>
+
+            <form id="main-contact-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Your Full Name *</label>
+                  <input type="text" id="contact-name" required placeholder="e.g. Ramesh Reddy" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-brandGold focus:ring-1 focus:ring-brandGold outline-none">
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Phone Number *</label>
+                  <input type="tel" id="contact-phone" required placeholder="e.g. +91 98765 43210" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-brandGold focus:ring-1 focus:ring-brandGold outline-none">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Email (Optional)</label>
+                  <input type="email" id="contact-email" placeholder="e.g. name@example.com" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-brandGold focus:ring-1 focus:ring-brandGold outline-none">
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Care Required *</label>
+                  <select id="contact-service" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-brandGold focus:ring-1 focus:ring-brandGold outline-none bg-white">
+                    <option value="General Assisted Living">General Assisted Living</option>
+                    <option value="Bedridden Care">Bedridden Care & Feeding</option>
+                    <option value="Dementia / Alzheimer's Care">Dementia / Memory Care</option>
+                    <option value="Post-Hospitalization Recovery">Post-Hospitalization Recovery</option>
+                    <option value="Short Term / Day Care">Short Term / Day Care</option>
+                    <option value="General Admission Inquiry">General Admission Inquiry</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Elder's Age, Health Conditions & Message *</label>
+                <textarea id="contact-message" rows="3" required placeholder="Please describe your elder's age, whether they can walk independently, dietary habits, or when you plan to visit..." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-brandGold focus:ring-1 focus:ring-brandGold outline-none"></textarea>
+              </div>
+
+              <button type="submit" class="btn-navy w-full py-3 text-sm font-semibold">
+                <i class="fa-solid fa-paper-plane mr-2"></i> Submit Inquiry & Connect on WhatsApp
+              </button>
+            </form>
+          </div>
+
+          <!-- Interactive Google Maps Frame for Jodimetla X Road, Pocharam -->
+          <div class="rounded-2xl overflow-hidden shadow-md border border-slate-200">
+            <iframe 
+              src="https://maps.google.com/maps?q=Jodimetla+X+Road,+Pocharam,+Korremal,+Hyderabad,+Telangana+500088&t=&z=14&ie=UTF8&iwloc=&output=embed" 
+              width="100%" 
+              height="280" 
+              style="border:0;" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Om Sri Manjunatha Old Age Home Location Map">
+            </iframe>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-brandNavy-dark text-slate-300 pt-16 pb-8 border-t-4 border-brandGold mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+        
+        <!-- Col 1: Brand & Philosophy -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-3">
+            <img src="assets/images/logo.jpg" alt="Om Sri Manjunatha Logo" class="h-14 w-auto object-contain rounded bg-white p-1">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-brandGold-bright font-bold block">Hyderabad</span>
+              <h4 class="font-heading font-extrabold text-white text-lg tracking-tight">OM SRI MANJUNATHA</h4>
+              <p class="text-[11px] font-serif italic text-slate-400">Every Life Deserves Love and Care</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            A compassionate elder care organization in Pocharam / Korremal, Hyderabad, committed to serving elderly senior men and women with devotion, dignity, assisted feeding, hygienic living, and family-like warmth.
+          </p>
+          <div class="flex items-center gap-3 text-slate-400 pt-2">
+            <a href="https://www.facebook.com/p/Om-Sri-Manjunatha-Old-Age-Home-61594199065219/" target="_blank" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-brandGold hover:text-white flex items-center justify-center transition">
+              <i class="fa-brands fa-facebook-f text-xs"></i>
+            </a>
+            <a href="https://wa.me/919652766803" target="_blank" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition">
+              <i class="fa-brands fa-whatsapp text-xs"></i>
+            </a>
+            <a href="tel:+919652766803" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-brandGold hover:text-white flex items-center justify-center transition">
+              <i class="fa-solid fa-phone text-xs"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Quick Links -->
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider border-b border-slate-800 pb-2">Quick Links</h4>
+          <ul class="text-xs space-y-2">
+            <li><a href="index.html" class="hover:text-brandGold transition">Home</a></li>
+            <li><a href="about.html" class="hover:text-brandGold transition">About Our Home</a></li>
+            <li><a href="services.html" class="hover:text-brandGold transition">Care Services</a></li>
+            <li><a href="#routine" class="hover:text-brandGold transition">Daily Routine & Food</a></li>
+            <li><a href="gallery.html" class="hover:text-brandGold transition">Photo Gallery</a></li>
+            <li><a href="admissions.html" class="hover:text-brandGold transition">Admission Guidelines</a></li>
+            <li><a href="contact.html" class="hover:text-brandGold transition">Contact & Location</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Care Services -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider border-b border-slate-800 pb-2">Our Services</h4>
+          <ul class="text-xs space-y-2">
+            <li><a href="services.html" class="hover:text-brandGold transition">Residential Senior Accommodation</a></li>
+            <li><a href="services.html" class="hover:text-brandGold transition">24/7 Caretaker & Assisted Living</a></li>
+            <li><a href="services.html" class="hover:text-brandGold transition">Patient Assisted Spoon-Feeding</a></li>
+            <li><a href="services.html" class="hover:text-brandGold transition">Sanitation, Hygiene & Laundry</a></li>
+            <li><a href="services.html" class="hover:text-brandGold transition">Bedridden & Palliative Care</a></li>
+            <li><a href="services.html" class="hover:text-brandGold transition">Doctor-on-Call & Medicine Timings</a></li>
+            <li><a href="services.html" class="hover:text-brandGold transition">Senior Men & Women Care</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Contact & Timings -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider border-b border-slate-800 pb-2">Visit & Connect</h4>
+          <p class="text-xs text-slate-400">
+            <strong>Address:</strong> 126, Main Road, Near Jodimetla X Road, Pocharam / Korremal, Hyderabad, Telangana 500088.
+          </p>
+          <p class="text-xs text-slate-400">
+            <strong>Hours:</strong> Open daily, 6:00 AM – 10:00 PM
+          </p>
+          <p class="text-xs text-brandGold-bright font-semibold">
+            <i class="fa-solid fa-phone mr-1"></i> +91 96527 66803<br>
+            <i class="fa-solid fa-phone mr-1"></i> 74057 08387 / +91 70323 66803
+          </p>
+          <div class="pt-2">
+            <button class="open-modal-btn btn-gold text-xs px-4 py-2 w-full text-center">
+              <i class="fa-solid fa-calendar-check mr-1"></i> Schedule a Visit
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright & Credits -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
+        <p>© 2026 Om Sri Manjunatha Old Age Home. All rights reserved.</p>
+        <p class="flex items-center gap-1">
+          <span>Dedicated with love to elderly care in Hyderabad</span>
+          <i class="fa-solid fa-heart text-brandGold"></i>
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON WITH PULSE -->
+  <a href="https://wa.me/919652766803?text=Namaste!%20I%20would%20like%20to%20know%20more%20about%20admissions%20at%20Om%20Sri%20Manjunatha%20Old%20Age%20Home." target="_blank" class="whatsapp-float group" title="Chat with us on WhatsApp" aria-label="WhatsApp">
+    <div class="whatsapp-pulse"></div>
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- MOBILE STICKY CALL & WHATSAPP BAR -->
+  <div class="mobile-call-bar">
+    <a href="tel:+919652766803" class="btn-navy flex-1 py-2.5 text-xs text-center justify-center">
+      <i class="fa-solid fa-phone text-brandGold-bright"></i>
+      <span>Call Now</span>
+    </a>
+    <a href="https://wa.me/919652766803?text=Namaste!%20I%20am%20interested%20in%20visiting%20Om%20Sri%20Manjunatha%20Old%20Age%20Home." target="_blank" class="btn-gold flex-1 py-2.5 text-xs text-center justify-center">
+      <i class="fa-brands fa-whatsapp text-sm"></i>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- ADMISSION / VISIT INQUIRY POPUP MODAL -->
+  <div id="admission-modal" class="custom-modal" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      
+      <div class="bg-brandNavy text-white p-5 flex justify-between items-center border-b border-brandGold/40">
+        <div class="flex items-center gap-3">
+          <img src="assets/images/logo.jpg" alt="Logo" class="h-10 w-auto rounded bg-white p-0.5">
+          <div>
+            <h3 class="font-bold text-white text-base">Book a Visit & Admission Inquiry</h3>
+            <p class="text-xs text-brandGold-bright">Om Sri Manjunatha Old Age Home</p>
+          </div>
+        </div>
+        <button class="close-modal-btn text-slate-300 hover:text-white text-xl p-1" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-6">
+        <p class="text-xs text-slate-600 mb-4">
+          Please provide basic information about your elderly parent or loved one. Our care coordinator will immediately assist you.
+        </p>
+
+        <form id="modal-inquiry-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Your Name *</label>
+            <input type="text" id="modal-name" required placeholder="e.g. Anand Sharma" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-brandGold focus:ring-1 focus:ring-brandGold outline-none">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Phone Number (WhatsApp) *</label>
+              <input type="tel" id="modal-phone" required placeholder="e.g. 9652766803" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-brandGold focus:ring-1 focus:ring-brandGold outline-none">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Elder's Age *</label>
+              <input type="number" id="modal-age" required placeholder="e.g. 72" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-brandGold focus:ring-1 focus:ring-brandGold outline-none">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Care Requirement *</label>
+              <select id="modal-care-type" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-brandGold focus:ring-1 focus:ring-brandGold outline-none bg-white">
+                <option value="Independent Living">Independent Living</option>
+                <option value="Assisted Living & Feeding">Assisted Living & Feeding</option>
+                <option value="Bedridden / Palliative Care">Bedridden / Palliative Care</option>
+                <option value="Dementia / Memory Care">Dementia / Memory Care</option>
+                <option value="Short Term Stay">Short Term Stay</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Preferred Visit Date</label>
+              <input type="date" id="modal-visit-date" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-brandGold focus:ring-1 focus:ring-brandGold outline-none">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Medical Conditions or Special Care Needs</label>
+            <textarea id="modal-notes" rows="2" placeholder="e.g. Diabetic, needs help walking, needs spoon-feeding, etc." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-brandGold focus:ring-1 focus:ring-brandGold outline-none"></textarea>
+          </div>
+
+          <div class="pt-2 flex items-center gap-3">
+            <button type="submit" class="btn-gold flex-1 py-3 text-sm font-semibold">
+              <i class="fa-brands fa-whatsapp text-lg mr-1"></i> Send & Open WhatsApp
+            </button>
+            <button type="button" class="close-modal-btn px-4 py-3 rounded-full border border-slate-300 text-slate-600 hover:bg-slate-100 text-sm font-medium">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL FOR GALLERY IMAGES -->
+  <div id="lightbox-modal" class="lightbox-modal">
+    <div class="relative max-w-4xl max-h-[90vh] flex flex-col items-center">
+      <button id="lightbox-close" class="absolute -top-10 right-0 text-white hover:text-brandGold text-2xl p-2" aria-label="Close lightbox">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="Enlarged photo" class="lightbox-img">
+      <div id="lightbox-caption" class="text-white text-center mt-3 max-w-xl text-sm"></div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
