@@ -7,10 +7,11 @@ The official responsive website for **Om Sri Manjunatha Old Age Home**, dedicate
 ---
 
 ## 📍 Facility Details
-- **Address:** 126, Main Road, Near Jodimetla X Road, Pocharam / Korremal, Hyderabad / Rangareddy, Telangana 500088
+- **Address:** H-NO: 3-4-9, Venkateswara Colony, Jodimetla X Roads, Pocharam, Ghatkesar, Medchal-Malkajgiri, Telangana 500088
 - **Visiting Hours:** Open Daily, 6:00 AM – 10:00 PM
-- **Contact:** +91 96527 66803 / 7405708387 / +91 70323 66803
+- **Contact:** +91 96527 66803 / +91 70323 66803
 - **WhatsApp Support:** +91 96527 66803
+- **Google Maps Location:** [Om Sri Manjunatha Old Age Home on Google Maps](https://maps.app.goo.gl/HbMUWKdUcMVVnWpm9)
 
 ---
 
