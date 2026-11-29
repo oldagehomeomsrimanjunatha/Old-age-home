@@ -11,3 +11,8 @@ pnpm-debug.log*
 
 # Node
 node_modules/
+
+# Environment Variables
+.env
+.env.local
+.env*.local

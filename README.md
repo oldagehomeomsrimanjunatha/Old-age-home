@@ -32,11 +32,20 @@ The official responsive website for **Om Sri Manjunatha Old Age Home**, dedicate
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Tech Stack & Database
 - **HTML5 & Vanilla JavaScript** (Zero complex build steps, fast loading)
+- **Supabase Database:** Real-time PostgreSQL database storing all admission inquiries and contact submissions via `@supabase/supabase-js` (configured in `.env` and `assets/js/supabase-client.js`).
 - **Tailwind CSS** (CDN) + Custom Theme Stylesheet (`assets/css/style.css`)
 - **Font Awesome 6** (Icons)
 - **Google Fonts** (Inter, Outfit, Playfair Display)
+
+---
+
+## 🗄️ Supabase Setup
+The project connects to your Supabase project:
+- **Project URL:** `https://zerqcfkhqepttaynolck.supabase.co`
+- To create the inquiries table, copy and run the provided SQL in your [Supabase SQL Editor](https://supabase.com/dashboard/project/zerqcfkhqepttaynolck/sql):
+  See [supabase-schema.sql](file:///c:/Users/Admin/Desktop/OLD%20AGE/supabase-schema.sql).
 
 ---
 

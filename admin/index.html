@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery Admin Console | Om Sri Manjunatha Old Age Home</title>
+  <meta name="robots" content="noindex, nofollow">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="../assets/images/logo.jpg">
+
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandNavy: {
+              DEFAULT: '#0B2545',
+              dark: '#07172C',
+              light: '#133A6B',
+              50: '#F0F5FA'
+            },
+            brandGold: {
+              DEFAULT: '#D99B26',
+              bright: '#F3B743',
+              light: '#FEF5E7',
+              dark: '#B87E14'
+            }
+          },
+          fontFamily: {
+            heading: ['Outfit', 'sans-serif'],
+            body: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Supabase JS Library & Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/supabase-client.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased flex flex-col">
+
+  <!-- =========================================================================
+       1. ADMIN AUTHENTICATION LOCK SCREEN
+       ========================================================================= -->
+  <div id="login-screen" class="fixed inset-0 z-50 bg-slate-900/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 border border-slate-100 text-center relative overflow-hidden animate-fadeIn">
+      <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-brandNavy via-brandGold to-brandNavy"></div>
+
+      <img src="../assets/images/logo.jpg" alt="Logo" class="h-16 w-auto mx-auto rounded-lg shadow-sm mb-4 border border-slate-100">
+      
+      <span class="text-xs font-bold uppercase tracking-widest text-brandGold block">Security Gate</span>
+      <h2 class="text-2xl font-heading font-extrabold text-brandNavy mt-1">Gallery Admin Console</h2>
+      <p class="text-xs text-slate-500 mt-1 mb-6">Enter your management passcode to upload and manage website gallery photos.</p>
+
+      <form id="admin-login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 text-left mb-1.5">Management Passcode</label>
+          <div class="relative">
+            <input type="password" id="admin-passcode" required placeholder="Enter admin passcode" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:border-brandGold focus:ring-2 focus:ring-brandGold/20 outline-none pr-10">
+            <button type="button" id="toggle-passcode" class="absolute right-3 top-3.5 text-slate-400 hover:text-slate-600 text-sm">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+          <p id="login-error" class="text-xs text-red-500 font-medium text-left mt-1.5 hidden flex items-center gap-1">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span>Incorrect passcode. Please try again.</span>
+          </p>
+        </div>
+
+        <button type="submit" class="w-full bg-brandNavy hover:bg-brandNavy-light text-white font-bold py-3.5 px-4 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-sm">
+          <i class="fa-solid fa-lock-open text-brandGold"></i>
+          <span>Unlock Gallery Console</span>
+        </button>
+      </form>
+
+      <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+        <a href="../gallery.html" class="hover:text-brandGold flex items-center gap-1 transition">
+          <i class="fa-solid fa-arrow-left"></i> Public Gallery
+        </a>
+        <span>Default: <code class="bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded font-mono">manjunatha2026</code></span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =========================================================================
+       2. MAIN GALLERY ADMIN DASHBOARD
+       ========================================================================= -->
+  <div id="dashboard-screen" class="hidden flex-1 flex flex-col">
+    
+    <!-- Top Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-18 py-3.5 gap-4">
+          
+          <!-- Brand & Role -->
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="../assets/images/logo.jpg" alt="Logo" class="h-11 sm:h-12 w-auto rounded border border-slate-100 shrink-0">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h1 class="text-sm sm:text-base font-heading font-extrabold text-brandNavy truncate">
+                  OM SRI MANJUNATHA
+                </h1>
+                <span class="bg-amber-100 text-brandGold-dark text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider shrink-0">
+                  Gallery Admin
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-500 hidden sm:block">Live Photo Upload & Gallery Synchronization</p>
+            </div>
+          </div>
+
+          <!-- Header Right Utilities -->
+          <div class="flex items-center gap-3 shrink-0">
+            <a href="../gallery.html" target="_blank" class="text-xs font-semibold text-slate-700 hover:text-brandGold px-3 py-2 rounded-lg border border-slate-200 hover:border-brandGold/40 bg-white transition flex items-center gap-1.5">
+              <i class="fa-solid fa-arrow-up-right-from-square text-brandGold"></i>
+              <span>View Public Gallery</span>
+            </a>
+
+            <button id="logout-btn" class="text-xs font-bold text-red-600 hover:bg-red-50 border border-red-200 px-3 py-2 rounded-lg transition flex items-center gap-1.5">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              <span class="hidden sm:inline">Logout</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-8">
+
+      <!-- Gallery Stats Overview -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 shadow-sm flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-blue-50 text-brandNavy flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-images"></i>
+          </div>
+          <div>
+            <span class="text-xs text-slate-500 font-medium">Uploaded Photos</span>
+            <h3 id="stat-total-photos" class="text-2xl font-heading font-extrabold text-brandNavy mt-0.5">0</h3>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 shadow-sm flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-amber-50 text-brandGold flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+          <div>
+            <span class="text-xs text-slate-500 font-medium">Care & Smiles</span>
+            <h3 id="stat-care" class="text-2xl font-heading font-extrabold text-brandGold mt-0.5">0</h3>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 shadow-sm flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <div>
+            <span class="text-xs text-slate-500 font-medium">Assisted Meals</span>
+            <h3 id="stat-meals" class="text-2xl font-heading font-extrabold text-emerald-600 mt-0.5">0</h3>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 shadow-sm flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-hands-holding-child"></i>
+          </div>
+          <div>
+            <span class="text-xs text-slate-500 font-medium">Bonds & Events</span>
+            <h3 id="stat-events" class="text-2xl font-heading font-extrabold text-purple-600 mt-0.5">0</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo Upload Box -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-100">
+          <div>
+            <h2 class="text-xl font-heading font-extrabold text-brandNavy flex items-center gap-2">
+              <i class="fa-solid fa-cloud-arrow-up text-brandGold"></i>
+              <span>Upload New Photo to Website Gallery</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Uploaded photos will immediately show in the Photo Gallery page and Homepage.</p>
+          </div>
+          <span class="text-xs bg-emerald-50 text-emerald-700 font-bold px-3 py-1 rounded-full border border-emerald-200 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Live Sync</span>
+          </span>
+        </div>
+
+        <form id="gallery-upload-form" class="space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- Drag and Drop Box -->
+            <div class="lg:col-span-5">
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Choose Photo *</label>
+              <div id="dropzone" class="border-2 border-dashed border-slate-300 hover:border-brandGold rounded-xl p-6 text-center cursor-pointer bg-slate-50/70 hover:bg-amber-50/20 transition relative flex flex-col items-center justify-center min-h-[220px]">
+                <input type="file" id="image-file-input" accept="image/png, image/jpeg, image/jpg, image/webp" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full">
+                
+                <div id="dropzone-prompt" class="space-y-2 pointer-events-none">
+                  <div class="w-12 h-12 rounded-full bg-amber-100 text-brandGold mx-auto flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-image"></i>
+                  </div>
+                  <p class="text-xs font-bold text-slate-700">Click or drag & drop photo here</p>
+                  <p class="text-[11px] text-slate-400">JPG, PNG, or WEBP</p>
+                </div>
+
+                <!-- Preview Box -->
+                <div id="image-preview-container" class="hidden w-full pointer-events-none">
+                  <img id="image-preview" src="" alt="Preview" class="max-h-44 mx-auto rounded-lg shadow-md object-contain border border-slate-200">
+                  <p id="image-file-name" class="text-[11px] text-slate-600 font-semibold mt-2 truncate"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Metadata Fields -->
+            <div class="lg:col-span-7 space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Photo Title / Caption *</label>
+                <input type="text" id="image-title" required placeholder="e.g. Evening Bhajans with Residents" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-brandGold focus:ring-1 focus:ring-brandGold outline-none">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Gallery Category *</label>
+                  <select id="image-category" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-brandGold focus:ring-1 focus:ring-brandGold outline-none bg-white">
+                    <option value="care">Care & Smiles</option>
+                    <option value="feeding">Assisted Feeding</option>
+                    <option value="meals">Wholesome Meals</option>
+                    <option value="bond">Affectionate Bonds</option>
+                    <option value="events">Events & Celebrations</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Photographer / Attendant</label>
+                  <input type="text" id="image-uploader-name" placeholder="e.g. Care Team" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-brandGold focus:ring-1 focus:ring-brandGold outline-none">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Detailed Description (Optional)</label>
+                <textarea id="image-desc" rows="3" placeholder="Context about this moment e.g. Staff and residents enjoying music together in the courtyard..." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-brandGold focus:ring-1 focus:ring-brandGold outline-none"></textarea>
+              </div>
+
+              <button type="submit" id="upload-btn" class="bg-brandGold hover:bg-brandGold-dark text-white font-bold py-3 px-6 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <span>Publish Photo to Gallery</span>
+              </button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+
+      <!-- Active Photos Management Section -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <h3 class="text-lg font-heading font-bold text-brandNavy">Active Uploaded Photos</h3>
+            <p class="text-xs text-slate-500">Manage photos stored in Supabase gallery.</p>
+          </div>
+          
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <button id="refresh-gallery-btn" class="text-xs text-slate-700 hover:text-brandGold font-semibold flex items-center gap-1 border border-slate-200 px-3 py-1.5 rounded-lg transition bg-white">
+              <i class="fa-solid fa-arrows-rotate"></i> Refresh
+            </button>
+          </div>
+        </div>
+
+        <div id="gallery-grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 pt-2">
+          <!-- Dynamically populated via JavaScript -->
+          <div class="col-span-full text-center py-12 text-slate-400">
+            <i class="fa-solid fa-spinner fa-spin text-2xl text-brandGold block mb-2"></i>
+            <span>Loading photos from Supabase...</span>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
+        <span>© 2026 Om Sri Manjunatha Old Age Home — Gallery Administration</span>
+        <span class="text-slate-400">Pocharam / Ghatkesar, Hyderabad</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- =========================================================================
+       3. CLIENT JAVASCRIPT & SUPABASE GALLERY INTEGRATION
+       ========================================================================= -->
+  <script>
+    const ADMIN_PASSCODE = 'manjunatha2026';
+    const AUTH_KEY = 'manjunatha_admin_session';
+
+    let uploadedPhotos = [];
+    let selectedBase64 = null;
+
+    // Elements
+    const loginScreen = document.getElementById('login-screen');
+    const dashboardScreen = document.getElementById('dashboard-screen');
+    const loginForm = document.getElementById('admin-login-form');
+    const passcodeInput = document.getElementById('admin-passcode');
+    const loginError = document.getElementById('login-error');
+    const logoutBtn = document.getElementById('logout-btn');
+    const togglePasscode = document.getElementById('toggle-passcode');
+
+    const imageFileInput = document.getElementById('image-file-input');
+    const imagePreviewContainer = document.getElementById('image-preview-container');
+    const imagePreview = document.getElementById('image-preview');
+    const dropzonePrompt = document.getElementById('dropzone-prompt');
+    const imageFileName = document.getElementById('image-file-name');
+    const galleryUploadForm = document.getElementById('gallery-upload-form');
+    const uploadBtn = document.getElementById('upload-btn');
+    const refreshGalleryBtn = document.getElementById('refresh-gallery-btn');
+
+    // 1. Auth Check
+    function checkAuth() {
+      const isAuth = localStorage.getItem(AUTH_KEY) === 'true';
+      if (isAuth) {
+        loginScreen.classList.add('hidden');
+        dashboardScreen.classList.remove('hidden');
+        loadGalleryImages();
+      } else {
+        loginScreen.classList.remove('hidden');
+        dashboardScreen.classList.add('hidden');
+      }
+    }
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (passcodeInput.value.trim() === ADMIN_PASSCODE) {
+        localStorage.setItem(AUTH_KEY, 'true');
+        loginError.classList.add('hidden');
+        checkAuth();
+      } else {
+        loginError.classList.remove('hidden');
+        passcodeInput.classList.add('border-red-400');
+      }
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      if (confirm('Are you sure you want to log out of the gallery admin?')) {
+        localStorage.removeItem(AUTH_KEY);
+        checkAuth();
+      }
+    });
+
+    togglePasscode.addEventListener('click', () => {
+      const isPass = passcodeInput.type === 'password';
+      passcodeInput.type = isPass ? 'text' : 'password';
+      togglePasscode.innerHTML = isPass ? '<i class="fa-solid fa-eye-slash"></i>' : '<i class="fa-solid fa-eye"></i>';
+    });
+
+    // 2. Handle Image File Selection & Client-Side Compression
+    imageFileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        alert('Please choose a valid image file (JPG, PNG, WEBP).');
+        return;
+      }
+
+      imageFileName.innerText = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        resizeAndCompressImage(event.target.result, 1600, 0.88, (compressed, origW, origH) => {
+          selectedBase64 = compressed;
+          imagePreview.src = compressed;
+          const ratioType = origW === origH ? 'Square 1:1' : (origW > origH ? 'Landscape' : 'Portrait');
+          imageFileName.innerHTML = `<strong>${file.name}</strong> • ${origW}×${origH} px (${ratioType})<br><span class="text-emerald-600 font-bold">✓ Smart auto-fit enabled (no content cropped)</span>`;
+          dropzonePrompt.classList.add('hidden');
+          imagePreviewContainer.classList.remove('hidden');
+        });
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function resizeAndCompressImage(base64Str, maxWidth, quality, callback) {
+      const img = new Image();
+      img.src = base64Str;
+      img.onload = () => {
+        const origW = img.naturalWidth || img.width;
+        const origH = img.naturalHeight || img.height;
+        const canvas = document.createElement('canvas');
+        let width = origW;
+        let height = origH;
+
+        if (width > maxWidth) {
+          height = Math.round((height * maxWidth) / width);
+          width = maxWidth;
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        callback(canvas.toDataURL('image/jpeg', quality), origW, origH);
+      };
+    }
+
+    // 3. Upload to Gallery
+    galleryUploadForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!selectedBase64) {
+        showToast('Please select an image file first', 'warning');
+        return;
+      }
+
+      const title = document.getElementById('image-title').value.trim();
+      const category = document.getElementById('image-category').value;
+      const desc = document.getElementById('image-desc').value.trim();
+      const uploader = document.getElementById('image-uploader-name').value.trim() || 'Admin';
+
+      uploadBtn.disabled = true;
+      uploadBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Publishing to Gallery...';
+
+      try {
+        let finalImageUrl = selectedBase64;
+
+        // Try Supabase Storage upload if bucket exists
+        try {
+          const fileName = `gallery_${Date.now()}_${Math.random().toString(36).substring(7)}.jpg`;
+          const base64Data = selectedBase64.split(',')[1];
+          const byteCharacters = atob(base64Data);
+          const byteNumbers = new Array(byteCharacters.length);
+          for (let i = 0; i < byteCharacters.length; i++) {
+            byteNumbers[i] = byteCharacters.charCodeAt(i);
+          }
+          const byteArray = new Uint8Array(byteNumbers);
+          const blob = new Blob([byteArray], { type: 'image/jpeg' });
+
+          const { data: storageData, error: storageErr } = await window.supabaseClient.storage
+            .from('gallery')
+            .upload(fileName, blob, { contentType: 'image/jpeg', upsert: true });
+
+          if (!storageErr && storageData) {
+            const { data: publicUrlData } = window.supabaseClient.storage
+              .from('gallery')
+              .getPublicUrl(fileName);
+            if (publicUrlData && publicUrlData.publicUrl) {
+              finalImageUrl = publicUrlData.publicUrl;
+            }
+          }
+        } catch (storageException) {
+          console.warn("Storage upload fallback to direct URL:", storageException);
+        }
+
+        // Insert record into gallery_images table
+        const { data, error } = await window.supabaseClient
+          .from('gallery_images')
+          .insert([{
+            title,
+            category,
+            description: desc,
+            image_url: finalImageUrl,
+            uploaded_by: uploader
+          }])
+          .select();
+
+        if (error) throw error;
+
+        showToast('Photo published to public gallery successfully!', 'success');
+        galleryUploadForm.reset();
+        selectedBase64 = null;
+        dropzonePrompt.classList.remove('hidden');
+        imagePreviewContainer.classList.add('hidden');
+        loadGalleryImages();
+      } catch (err) {
+        console.error("Upload error:", err);
+        showToast('Failed to save to gallery. Check Supabase permissions.', 'error');
+      } finally {
+        uploadBtn.disabled = false;
+        uploadBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up mr-2"></i> Publish Photo to Gallery';
+      }
+    });
+
+    // 4. Load Active Gallery Images
+    async function loadGalleryImages() {
+      const container = document.getElementById('gallery-grid-container');
+      try {
+        if (!window.supabaseClient) {
+          setTimeout(loadGalleryImages, 500);
+          return;
+        }
+
+        const { data, error } = await window.supabaseClient
+          .from('gallery_images')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (error) {
+          const isPerm = error.code === '42501' || (error.message && error.message.includes('permission denied'));
+          container.innerHTML = `
+            <div class="col-span-full text-center py-12 text-slate-500">
+              <i class="fa-solid fa-shield-halved text-amber-500 text-3xl mb-2"></i>
+              <p class="font-bold text-slate-700">${isPerm ? "Permission Denied (Error 42501)" : "Gallery Table Not Initialized"}</p>
+              <p class="text-xs text-slate-500 max-w-md mx-auto mt-1">${isPerm ? "The table exists, but API permissions need to be granted in Supabase SQL editor." : "Run the SQL in supabase-schema.sql to enable dynamic gallery photos."}</p>
+              <a href="../supabase-schema.sql" target="_blank" class="text-xs text-brandGold font-bold hover:underline inline-block mt-2">View Permissions Fix SQL</a>
+            </div>
+          `;
+          return;
+        }
+
+        uploadedPhotos = data || [];
+        updateStats(uploadedPhotos);
+
+        if (uploadedPhotos.length === 0) {
+          container.innerHTML = `
+            <div class="col-span-full text-center py-12 text-slate-400">
+              <i class="fa-regular fa-image text-4xl text-slate-300 block mb-2"></i>
+              <p class="font-medium text-slate-600">No uploaded photos yet.</p>
+              <p class="text-xs text-slate-400 mt-1">Use the upload box above to add photos to the public gallery.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = uploadedPhotos.map(photo => {
+          const categoryLabels = {
+            care: 'Care & Smiles',
+            feeding: 'Assisted Feeding',
+            meals: 'Wholesome Meals',
+            bond: 'Affectionate Bonds',
+            events: 'Events & Celebrations'
+          };
+          const categoryName = categoryLabels[photo.category] || photo.category;
+
+          return `
+            <div class="bg-slate-50 rounded-xl overflow-hidden border border-slate-200 shadow-sm flex flex-col group hover:shadow-md transition">
+              <div class="h-48 overflow-hidden relative bg-slate-900 flex items-center justify-center">
+                <img src="${photo.image_url}" class="absolute inset-0 w-full h-full object-cover filter blur-md brightness-50 scale-110 pointer-events-none" aria-hidden="true" alt="">
+                <img src="${photo.image_url}" alt="${escapeHtml(photo.title)}" class="relative z-10 max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300">
+                <span class="absolute top-2 left-2 z-20 bg-brandNavy/90 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">
+                  ${categoryName}
+                </span>
+              </div>
+              <div class="p-3.5 flex-1 flex flex-col justify-between">
+                <div>
+                  <h4 class="font-bold text-brandNavy text-sm line-clamp-1">${escapeHtml(photo.title)}</h4>
+                  <p class="text-[11px] text-slate-500 line-clamp-2 mt-1">${escapeHtml(photo.description || 'No description provided')}</p>
+                </div>
+                <div class="flex items-center justify-between pt-3 mt-2 border-t border-slate-200 text-xs">
+                  <span class="text-[10px] text-slate-400 font-mono">${new Date(photo.created_at).toLocaleDateString('en-IN')}</span>
+                  <button onclick="deleteGalleryPhoto('${photo.id}')" class="text-red-500 hover:text-red-700 font-semibold text-xs flex items-center gap-1 transition">
+                    <i class="fa-regular fa-trash-can"></i> Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        console.error("Error loading gallery:", err);
+      }
+    }
+
+    function updateStats(list) {
+      document.getElementById('stat-total-photos').innerText = list.length;
+      document.getElementById('stat-care').innerText = list.filter(p => p.category === 'care').length;
+      document.getElementById('stat-meals').innerText = list.filter(p => p.category === 'meals' || p.category === 'feeding').length;
+      document.getElementById('stat-events').innerText = list.filter(p => p.category === 'events' || p.category === 'bond').length;
+    }
+
+    // 5. Delete Photo
+    async function deleteGalleryPhoto(id) {
+      if (!confirm('Are you sure you want to delete this photo from the website gallery?')) return;
+      try {
+        const { error } = await window.supabaseClient
+          .from('gallery_images')
+          .delete()
+          .eq('id', id);
+
+        if (error) throw error;
+
+        showToast('Photo removed from gallery', 'success');
+        loadGalleryImages();
+      } catch (err) {
+        console.error("Error deleting photo:", err);
+        showToast('Failed to delete photo', 'error');
+      }
+    }
+
+    refreshGalleryBtn.addEventListener('click', loadGalleryImages);
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function showToast(msg, type = 'success') {
+      if (typeof window.showNotification === 'function') {
+        window.showNotification(msg, type);
+      } else {
+        alert(msg);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', checkAuth);
+  </script>
+</body>
+</html>

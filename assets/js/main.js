@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. Modal Form Submission -> WhatsApp Link
+  // 4. Modal Form Submission -> Direct WhatsApp
   const modalForm = document.getElementById('modal-inquiry-form');
   if (modalForm) {
     modalForm.addEventListener('submit', (e) => {
@@ -99,8 +99,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const encodedText = encodeURIComponent(whatsappText);
       const whatsappUrl = `https://wa.me/919652766803?text=${encodedText}`;
 
-      // Show success alert and open WhatsApp
-      alert('Thank you! Redirecting your inquiry to our Care Director on WhatsApp (+91 96527 66803)...');
+      if (typeof window.showNotification === 'function') {
+        window.showNotification('Connecting to WhatsApp...', 'success');
+      }
+
       window.open(whatsappUrl, '_blank');
       modal?.classList.remove('active');
       document.body.classList.remove('overflow-hidden');
@@ -108,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 5. Page Contact Form -> WhatsApp
+  // 5. Page Contact Form -> Direct WhatsApp
   const contactForm = document.getElementById('main-contact-form');
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
@@ -129,7 +131,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const encodedText = encodeURIComponent(whatsappText);
       const whatsappUrl = `https://wa.me/919652766803?text=${encodedText}`;
 
-      alert('Thank you! We are connecting you directly with our Care Coordinators via WhatsApp (+91 96527 66803)...');
+      if (typeof window.showNotification === 'function') {
+        window.showNotification('Opening WhatsApp inquiry...', 'success');
+      }
+
       window.open(whatsappUrl, '_blank');
       contactForm.reset();
     });
@@ -158,37 +163,52 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 7. Lightbox Gallery Viewer
-  const galleryCards = document.querySelectorAll('.gallery-card');
+  // 7. Lightbox Gallery Viewer with Adaptive Photo Support
   const lightboxModal = document.getElementById('lightbox-modal');
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxCaption = document.getElementById('lightbox-caption');
   const lightboxClose = document.getElementById('lightbox-close');
 
-  if (lightboxModal && lightboxImg) {
-    galleryCards.forEach(card => {
-      card.addEventListener('click', () => {
-        const img = card.querySelector('img');
-        const caption = card.querySelector('.gallery-overlay h4')?.innerText || '';
-        const desc = card.querySelector('.gallery-overlay p')?.innerText || '';
-
-        if (img) {
-          lightboxImg.src = img.src;
-          if (lightboxCaption) {
-            lightboxCaption.innerHTML = `<strong>${caption}</strong><p class="text-xs text-gray-300 mt-1">${desc}</p>`;
-          }
-          lightboxModal.classList.add('active');
-          document.body.classList.add('overflow-hidden');
-        }
-      });
-    });
-
-    if (lightboxClose) {
-      lightboxClose.addEventListener('click', () => {
-        lightboxModal.classList.remove('active');
-        document.body.classList.remove('overflow-hidden');
-      });
+  function enhanceCardWithAmbientBackdrop(card) {
+    const mainImg = card.querySelector('img:not(.gallery-bg-blur)');
+    if (mainImg && !card.querySelector('.gallery-bg-blur')) {
+      const blurImg = document.createElement('img');
+      blurImg.src = mainImg.src;
+      blurImg.className = 'gallery-bg-blur';
+      blurImg.setAttribute('aria-hidden', 'true');
+      blurImg.alt = '';
+      card.insertBefore(blurImg, mainImg);
     }
+  }
+
+  function bindLightboxToCard(card) {
+    card.addEventListener('click', () => {
+      const img = card.querySelector('img:not(.gallery-bg-blur)');
+      const caption = card.querySelector('.gallery-overlay h4')?.innerText || '';
+      const desc = card.querySelector('.gallery-overlay p')?.innerText || '';
+
+      if (img && lightboxModal && lightboxImg) {
+        lightboxImg.src = img.src;
+        if (lightboxCaption) {
+          lightboxCaption.innerHTML = `<strong>${caption}</strong><p class="text-xs text-gray-300 mt-1">${desc}</p>`;
+        }
+        lightboxModal.classList.add('active');
+        document.body.classList.add('overflow-hidden');
+      }
+    });
+  }
+
+  // Bind existing cards with lightbox and ambient blur
+  document.querySelectorAll('.gallery-card').forEach(card => {
+    bindLightboxToCard(card);
+    enhanceCardWithAmbientBackdrop(card);
+  });
+
+  if (lightboxModal && lightboxClose) {
+    lightboxClose.addEventListener('click', () => {
+      lightboxModal.classList.remove('active');
+      document.body.classList.remove('overflow-hidden');
+    });
 
     lightboxModal.addEventListener('click', (e) => {
       if (e.target === lightboxModal || e.target.classList.contains('lightbox-backdrop')) {
@@ -212,7 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 8. Gallery Filter (if tabs exist)
+  // 8. Gallery Filter (Supports both static & uploaded photos)
   const filterBtns = document.querySelectorAll('.gallery-filter-btn');
   if (filterBtns.length > 0) {
     filterBtns.forEach(btn => {
@@ -225,7 +245,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.classList.remove('bg-white', 'text-navy');
 
         const filter = btn.getAttribute('data-filter');
-        galleryCards.forEach(card => {
+        document.querySelectorAll('.gallery-card').forEach(card => {
           const category = card.getAttribute('data-category');
           if (filter === 'all' || category === filter) {
             card.style.display = 'block';
@@ -236,4 +256,60 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+
+  // 9. Dynamic Photo Loader from Supabase
+  async function loadDynamicGalleryPhotos() {
+    const grid = document.getElementById('gallery-grid');
+    if (!grid || !window.supabaseClient) return;
+
+    try {
+      const { data: photos, error } = await window.supabaseClient
+        .from('gallery_images')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error || !photos || !photos.length) return;
+
+      const categoryLabels = {
+        care: 'Care & Smiles',
+        feeding: 'Assisted Feeding',
+        meals: 'Wholesome Meals',
+        bond: 'Affectionate Bonds',
+        events: 'Events & Celebrations'
+      };
+
+      photos.forEach(photo => {
+        const card = document.createElement('div');
+        card.className = 'gallery-card group animate-fadeIn';
+        card.setAttribute('data-category', photo.category || 'care');
+
+        const catName = categoryLabels[photo.category] || 'Real Moments';
+
+        card.innerHTML = `
+          <img src="${photo.image_url}" class="gallery-bg-blur" aria-hidden="true" alt="">
+          <img src="${photo.image_url}" alt="${photo.title || 'Elder care photo'}">
+          <div class="gallery-overlay">
+            <span class="text-[11px] font-bold text-brandGold-bright uppercase tracking-wider">${catName}</span>
+            <h4 class="text-base font-bold text-white leading-snug">${photo.title || 'Care Moment'}</h4>
+            <p class="text-xs text-slate-300">${photo.description || ''}</p>
+          </div>
+        `;
+
+        bindLightboxToCard(card);
+        grid.prepend(card);
+      });
+
+      // Update total counter on gallery.html
+      const allFilterBtn = document.querySelector('.gallery-filter-btn[data-filter="all"]');
+      if (allFilterBtn) {
+        const total = document.querySelectorAll('.gallery-card').length;
+        allFilterBtn.innerText = `All Real Moments (${total})`;
+      }
+    } catch (err) {
+      console.warn("Dynamic gallery load note:", err);
+    }
+  }
+
+  // Run dynamic photo loader
+  setTimeout(loadDynamicGalleryPhotos, 300);
 });
