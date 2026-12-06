@@ -1,0 +1,11 @@
+# robots.txt for Om Sri Manjunatha Old Age Home
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /admin.html
+Disallow: /admin/index.html
+Disallow: /supabase-schema.sql
+
+Sitemap: https://omsrimanjunathaoldagehome.org/sitemap.xml

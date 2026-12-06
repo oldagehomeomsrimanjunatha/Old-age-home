@@ -284,14 +284,17 @@ document.addEventListener('DOMContentLoaded', () => {
         card.setAttribute('data-category', photo.category || 'care');
 
         const catName = categoryLabels[photo.category] || 'Real Moments';
+        const safeText = (v) => String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const safeTitle = safeText(photo.title || 'Elder care moment at Om Sri Manjunatha Old Age Home');
+        const safeDesc = safeText(photo.description || '');
 
         card.innerHTML = `
           <img src="${photo.image_url}" class="gallery-bg-blur" aria-hidden="true" alt="">
-          <img src="${photo.image_url}" alt="${photo.title || 'Elder care photo'}">
+          <img src="${photo.image_url}" alt="${safeTitle}">
           <div class="gallery-overlay">
             <span class="text-[11px] font-bold text-brandGold-bright uppercase tracking-wider">${catName}</span>
-            <h4 class="text-base font-bold text-white leading-snug">${photo.title || 'Care Moment'}</h4>
-            <p class="text-xs text-slate-300">${photo.description || ''}</p>
+            <h4 class="text-base font-bold text-white leading-snug">${safeText(photo.title || 'Care Moment')}</h4>
+            <p class="text-xs text-slate-300">${safeDesc}</p>
           </div>
         `;
 
