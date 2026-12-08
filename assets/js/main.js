@@ -9,26 +9,32 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileMenu = document.getElementById('mobile-menu');
   const mobileMenuClose = document.getElementById('mobile-menu-close');
 
+  function setMobileMenuState(isOpen) {
+    if (!mobileMenu) return;
+    mobileMenu.classList.toggle('hidden', !isOpen);
+    document.body.classList.toggle('overflow-hidden', isOpen);
+    if (mobileMenuBtn) {
+      mobileMenuBtn.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark text-2xl"></i>'
+        : '<i class="fa-solid fa-bars text-2xl"></i>';
+      mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+    }
+  }
+
   if (mobileMenuBtn && mobileMenu) {
     mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-      document.body.classList.toggle('overflow-hidden');
+      const isCurrentlyHidden = mobileMenu.classList.contains('hidden');
+      setMobileMenuState(isCurrentlyHidden);
     });
 
     if (mobileMenuClose) {
-      mobileMenuClose.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        document.body.classList.remove('overflow-hidden');
-      });
+      mobileMenuClose.addEventListener('click', () => setMobileMenuState(false));
     }
 
-    // Close mobile menu when clicking any nav link
-    const mobileLinks = mobileMenu.querySelectorAll('a');
-    mobileLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        document.body.classList.remove('overflow-hidden');
-      });
+    // Close mobile menu when clicking any nav link or action button inside it
+    const mobileInteractive = mobileMenu.querySelectorAll('a, .open-modal-btn');
+    mobileInteractive.forEach(el => {
+      el.addEventListener('click', () => setMobileMenuState(false));
     });
   }
 
