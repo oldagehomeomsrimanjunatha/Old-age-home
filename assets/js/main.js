@@ -97,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `📝 *Additional Details:* ${notes}`;
 
       const encodedText = encodeURIComponent(whatsappText);
-      const whatsappUrl = `https://wa.me/919652766803?text=${encodedText}`;
+      const whatsappUrl = `https://wa.me/917032366803?text=${encodedText}`;
 
       if (typeof window.showNotification === 'function') {
         window.showNotification('Connecting to WhatsApp...', 'success');
@@ -129,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `💬 *Message:* ${message}`;
 
       const encodedText = encodeURIComponent(whatsappText);
-      const whatsappUrl = `https://wa.me/919652766803?text=${encodedText}`;
+      const whatsappUrl = `https://wa.me/917032366803?text=${encodedText}`;
 
       if (typeof window.showNotification === 'function') {
         window.showNotification('Opening WhatsApp inquiry...', 'success');
@@ -139,6 +139,40 @@ document.addEventListener('DOMContentLoaded', () => {
       contactForm.reset();
     });
   }
+
+  // 5b. Donation Inquiry Forms -> Direct WhatsApp
+  const donationForms = document.querySelectorAll('.donation-inquiry-form');
+  donationForms.forEach(form => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = form.querySelector('[name="donor_name"]')?.value.trim() || '';
+      const phone = form.querySelector('[name="donor_phone"]')?.value.trim() || '';
+      const email = form.querySelector('[name="donor_email"]')?.value.trim() || 'Not provided';
+      const donationType = form.querySelector('[name="donation_type"]')?.value || 'General Donation';
+      const details = form.querySelector('[name="donation_details"]')?.value.trim() || 'Not specified';
+      const date = form.querySelector('[name="donation_date"]')?.value || 'Flexible';
+      const message = form.querySelector('[name="donation_message"]')?.value.trim() || '';
+
+      const whatsappText = `*New Donation / Support Inquiry - Om Sri Manjunatha Old Age Home*\n` +
+        `👤 *Donor Name:* ${name}\n` +
+        `📞 *Phone:* ${phone}\n` +
+        `📧 *Email:* ${email}\n` +
+        `🎁 *Support Type:* ${donationType}\n` +
+        `📦 *Items / Amount:* ${details}\n` +
+        `📅 *Preferred Date:* ${date}\n` +
+        `💬 *Message:* ${message}`;
+
+      const encodedText = encodeURIComponent(whatsappText);
+      const whatsappUrl = `https://wa.me/917032366803?text=${encodedText}`;
+
+      if (typeof window.showNotification === 'function') {
+        window.showNotification('Opening WhatsApp to send your donation inquiry...', 'success');
+      }
+
+      window.open(whatsappUrl, '_blank');
+      form.reset();
+    });
+  });
 
   // 6. FAQ Accordion Functionality
   const faqHeaders = document.querySelectorAll('.faq-header');
